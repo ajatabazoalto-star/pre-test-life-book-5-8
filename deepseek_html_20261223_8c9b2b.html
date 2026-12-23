@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Picken-glish Pre-Test · Units 5–8</title>
+<style>
+  :root{
+    --violet:#5b4b8a; --violet-dark:#3d3161; --violet-deep:#2a2144;
+    --violet-light:#8a78b8; --violet-bg:#f4f1fa; --violet-pale:#e8e2f5;
+    --gold:#d4af37; --gold-dark:#b8941f; --green:#28c76f; --red:#ea5455;
+    --ink:#1e1a2e; --paper:#f8f6fc; --card:#fff; --muted:#7a7488;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;}
+  header{background:linear-gradient(135deg,var(--violet-deep),var(--violet-dark),var(--violet));color:#fff;padding:14px 18px;position:sticky;top:0;z-index:10;border-bottom:2px solid var(--gold);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+  .brand{font-weight:900;font-size:15px;letter-spacing:.4px;}
+  .brand small{display:block;font-size:10px;color:#b8a8dc;letter-spacing:1.2px;text-transform:uppercase;margin-top:2px;}
+  .timer{font-weight:900;font-size:24px;font-variant-numeric:tabular-nums;}
+  .timer.warning{color:#f5a623;} .timer.danger{color:#ea5455;}
+  main{max-width:980px;margin:0 auto;padding:24px 16px 60px;}
+  .card{background:var(--card);border-radius:16px;box-shadow:0 8px 28px rgba(91,75,138,.14);padding:24px;margin-bottom:16px;border-left:4px solid var(--violet-light);}
+  .cover{max-width:720px;margin:0 auto;text-align:center;}
+  .logo{width:84px;height:84px;border-radius:50%;margin:0 auto 16px;background:linear-gradient(135deg,#f7d97a,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;font-size:42px;color:#3d2f00;box-shadow:0 10px 30px rgba(212,175,55,.45);}
+  h1{font-size:clamp(24px,4vw,34px);color:var(--violet-dark);margin-bottom:8px;}
+  .sub{color:var(--muted);font-weight:600;margin-bottom:22px;}
+  .info{background:var(--violet-bg);border-left:4px solid var(--violet);border-radius:12px;padding:18px;text-align:left;margin-bottom:20px;font-size:14px;line-height:1.55;}
+  .info h3{font-size:12px;letter-spacing:1.5px;color:var(--violet-dark);text-transform:uppercase;margin-bottom:10px;}
+  .info li{margin:6px 0 6px 18px;}
+  label.field{display:block;text-align:left;font-size:11px;font-weight:900;letter-spacing:1.4px;color:var(--violet-dark);text-transform:uppercase;margin:14px 0 6px;}
+  input[type=text], input[type=password], textarea, select{
+    width:100%;padding:13px 16px;border:2px solid var(--violet-pale);border-radius:12px;
+    font-size:15px;font-family:inherit;background:var(--paper);color:var(--ink);font-weight:600;
+  }
+  input:focus, textarea:focus{outline:none;border-color:var(--violet);background:#fff;box-shadow:0 0 0 4px rgba(91,75,138,.1);}
+  textarea{min-height:150px;resize:vertical;line-height:1.5;}
+  .btn{background:linear-gradient(135deg,var(--violet),var(--violet-dark));color:#fff;border:none;padding:15px 28px;border-radius:12px;font-size:14px;font-weight:900;letter-spacing:1px;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 20px rgba(91,75,138,.35);}
+  .btn:hover{transform:translateY(-1px);}
+  .btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#3d2f00;}
+  .btn.full{width:100%;margin-top:18px;}
+  .error{color:var(--red);font-size:12px;font-weight:700;margin-top:6px;display:none;}
+  .error.show{display:block;}
+  .hidden{display:none;}
+  .qhead{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .pill{background:var(--violet);color:#fff;font-size:10px;font-weight:900;letter-spacing:1.3px;padding:5px 12px;border-radius:20px;text-transform:uppercase;}
+  .qtitle{font-weight:900;color:var(--violet-dark);}
+  .qtext{font-size:16px;font-weight:700;line-height:1.45;margin:10px 0 12px;}
+  .hint{font-size:12.5px;color:var(--muted);font-style:italic;border-left:2px solid var(--violet-pale);padding-left:10px;margin-bottom:12px;}
+  .option{display:flex;align-items:center;gap:10px;background:var(--paper);border:2px solid var(--violet-pale);border-radius:12px;padding:12px 14px;margin:8px 0;font-weight:600;cursor:pointer;}
+  .option:hover{border-color:var(--violet-light);background:#fff;}
+  .option input{width:auto;}
+  .chip{display:inline-block;background:var(--violet-bg);color:var(--violet-dark);border:2px solid var(--violet-pale);padding:8px 13px;border-radius:20px;font-size:13.5px;font-weight:700;cursor:pointer;margin:4px;user-select:none;}
+  .chip:hover{border-color:var(--violet);background:#fff;}
+  .chip.used{opacity:.35;text-decoration:line-through;cursor:not-allowed;}
+  .pool,.answer{min-height:48px;border-radius:12px;padding:8px;margin-top:8px;}
+  .pool{background:var(--paper);border:2px dashed var(--violet-pale);}
+  .answer{background:#fff;border:2px solid var(--violet-light);}
+  .placeholder{color:#8e8e9e;font-style:italic;font-weight:500;padding:6px;}
+  .wc{font-size:12px;color:var(--muted);font-weight:700;text-align:right;margin-top:6px;}
+  .result-score{font-size:58px;font-weight:900;text-align:center;color:var(--violet-dark);line-height:1;}
+  .result-line{display:flex;justify-content:space-between;border-bottom:1px solid var(--violet-pale);padding:9px 0;font-size:13.5px;}
+  .note{background:#fff9e6;border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:13px;color:#6b5500;font-weight:600;}
+  @media(max-width:600px){.card{padding:18px;}.timer{font-size:20px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">✈ Picken-glish Aviation
+    <small>Pre-Test · Units 5–8 · Life 2ed 1 AME</small>
+  </div>
+  <div class="timer" id="timer">30:00</div>
+</header>
+
+<main>
+  <!-- COVER -->
+  <section id="cover" class="cover">
+    <div class="card">
+      <div class="logo">✍</div>
+      <h1>Pre-Test: Units 5–8</h1>
+      <p class="sub">My things · We love it! · Daily life · Work and study</p>
+
+      <div class="info">
+        <h3>Instructions</h3>
+        <ul>
+          <li><strong>30 minutes.</strong></li>
+          <li><strong>20 auto-graded questions</strong> + 1 paragraph for teacher review.</li>
+          <li>Focus: <strong>can/can't, have/has, like/likes, object pronouns, simple present, prepositions of time, frequency adverbs, jobs/education vocabulary.</strong></li>
+          <li>Write in English. Spelling counts.</li>
+          <li>You will see your score at the end.</li>
+        </ul>
+      </div>
+
+      <label class="field" for="studentName">Student Name</label>
+      <input type="text" id="studentName" placeholder="Type your full name...">
+
+      <label class="field" for="examPassword">Password</label>
+      <input type="password" id="examPassword" placeholder="Enter password...">
+      <div class="error" id="loginError">Incorrect password or missing name.</div>
+
+      <button class="btn full" id="startBtn">▶ Start Pre-Test</button>
+    </div>
+  </section>
+
+  <!-- EXAM -->
+  <section id="exam" class="hidden">
+    <div id="questions"></div>
+    <button class="btn gold full" id="submitBtn">Submit Pre-Test ✓</button>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <div class="card" id="resultCard"></div>
+  </section>
+</main>
+
+<script>
+const PASSWORD = "PICKEN2026";
+const TIME_LIMIT = 30 * 60;
+
+const BANK = [
+  // PART 1 — Complete the sentence
+  {part:"Part 1", title:"Complete the sentence", type:"fill", id:"q1",
+   q:"I ___ (can) speak English and Spanish.", accepted:["can"], hint:"Use can / can't."},
+  {part:"Part 1", title:"Complete the sentence", type:"fill", id:"q2",
+   q:"My parents ___ (have) a small house.", accepted:["have"], hint:"Use have / has."},
+  {part:"Part 1", title:"Complete the sentence", type:"fill", id:"q3",
+   q:"The new phone ___ (be) very expensive.", accepted:["is"], hint:"Use be + adjective."},
+  {part:"Part 1", title:"Complete the sentence", type:"fill", id:"q4",
+   q:"She ___ (like) sports, but she doesn't like football.", accepted:["likes"], hint:"He/she + like."},
+  {part:"Part 1", title:"Complete the sentence", type:"fill", id:"q5",
+   q:"We ___ (go) to the gym every Tuesday.", accepted:["go"], hint:"Simple present: I/you/we/they."},
+  {part:"Part 1", title:"Complete the sentence", type:"fill", id:"q6",
+   q:"He ___ (work) in a hospital.", accepted:["works"], hint:"Simple present: he/she/it."},
+
+  // PART 2 — Multiple choice
+  {part:"Part 2", title:"Multiple choice", type:"mcq", id:"q7",
+   q:"___ you like pizza?", options:["Do","Does","Are"], answer:0},
+  {part:"Part 2", title:"Multiple choice", type:"mcq", id:"q8",
+   q:"She ___ have a car.", options:["don't","doesn't","isn't"], answer:1},
+  {part:"Part 2", title:"Multiple choice", type:"mcq", id:"q9",
+   q:"The film was ___.", options:["boring","bored","bore"], answer:0},
+  {part:"Part 2", title:"Multiple choice", type:"mcq", id:"q10",
+   q:"I can't find my keys. Can you help ___?", options:["me","I","my"], answer:0},
+  {part:"Part 2", title:"Multiple choice", type:"mcq", id:"q11",
+   q:"The class starts ___ 9:00.", options:["in","on","at"], answer:2},
+  {part:"Part 2", title:"Multiple choice", type:"mcq", id:"q12",
+   q:"My brother ___ to work by train.", options:["go","goes","going"], answer:1},
+
+  // PART 3 — Unscramble
+  {part:"Part 3", title:"Unscramble the sentence", type:"scramble", id:"q13",
+   q:"Build the sentence correctly.", words:["She","can","swim","very","well"],
+   answer:"She can swim very well"},
+  {part:"Part 3", title:"Unscramble the sentence", type:"scramble", id:"q14",
+   q:"Build the sentence correctly.", words:["I","have","a","new","phone"],
+   answer:"I have a new phone"},
+  {part:"Part 3", title:"Unscramble the sentence", type:"scramble", id:"q15",
+   q:"Build the sentence correctly.", words:["He","doesn't","like","coffee"],
+   answer:"He doesn't like coffee"},
+  {part:"Part 3", title:"Unscramble the sentence", type:"scramble", id:"q16",
+   q:"Build the sentence correctly.", words:["We","usually","eat","at","home"],
+   answer:"We usually eat at home"},
+
+  // PART 4 — Correct the mistake
+  {part:"Part 4", title:"Correct the mistake", type:"correct", id:"q17",
+   q:"Rewrite the sentence correctly: She can sings very well.",
+   keywords:["sing"], forbidden:["sings"], model:"She can sing very well."},
+  {part:"Part 4", title:"Correct the mistake", type:"correct", id:"q18",
+   q:"Rewrite the sentence correctly: My brother have a new laptop.",
+   keywords:["has"], forbidden:["have"], model:"My brother has a new laptop."},
+  {part:"Part 4", title:"Correct the mistake", type:"correct", id:"q19",
+   q:"Rewrite the sentence correctly: They doesn't like sports.",
+   keywords:["don't"], forbidden:["doesn't"], model:"They don't like sports."},
+  {part:"Part 4", title:"Correct the mistake", type:"correct", id:"q20",
+   q:"Rewrite the sentence correctly: He go to work by bus every day.",
+   keywords:["goes"], forbidden:["he go "], model:"He goes to work by bus every day."},
+
+  // PART 5 — Paragraph
+  {part:"Part 5", title:"Write a paragraph", type:"paragraph", id:"q21",
+   q:"Write 5 sentences about your daily routine and free time.",
+   hint:"Use can/can't, like/likes, simple present, frequency adverbs (usually, always, sometimes). Minimum 25 words."}
+];
+
+let timeLeft = TIME_LIMIT;
+let timerInterval = null;
+let scrambleState = {};
+let finished = false;
+
+const esc = s => String(s).replace(/[&<>"']/g, m => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[m]));
+
+function norm(s){
+  return String(s || "").toLowerCase()
+    .replace(/[.,!?;:¿¡"'()\-]/g, " ")
+    .replace(/\s+/g, " ").trim();
+}
+
+function countWords(s){
+  const n = norm(s);
+  return n ? n.split(" ").length : 0;
+}
+
+function formatTime(sec){
+  if(sec < 0) sec = 0;
+  const m = Math.floor(sec/60).toString().padStart(2,"0");
+  const s = (sec%60).toString().padStart(2,"0");
+  return `${m}:${s}`;
+}
+
+function show(id){
+  ["cover","exam","result"].forEach(x => document.getElementById(x).classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function renderExam(){
+  const container = document.getElementById("questions");
+  container.innerHTML = BANK.map((q, idx) => {
+    let body = "";
+    if(q.type === "fill" || q.type === "correct"){
+      body = `<input type="text" id="in-${q.id}" placeholder="Write your answer here...">`;
+    } else if(q.type === "mcq"){
+      body = q.options.map((opt, i) => `
+        <label class="option">
+          <input type="radio" name="${q.id}" value="${i}">
+          <span>${esc(opt)}</span>
+        </label>`).join("");
+    } else if(q.type === "scramble"){
+      body = `
+        <div class="pool" data-id="${q.id}"></div>
+        <div class="answer" data-id="${q.id}"><span class="placeholder">Click the words in the correct order...</span></div>`;
+    } else if(q.type === "paragraph"){
+      body = `
+        <textarea id="in-${q.id}" placeholder="Start writing here..."></textarea>
+        <div class="wc" id="wc-${q.id}">Words: 0</div>`;
+    }
+
+    return `
+      <div class="card">
+        <div class="qhead">
+          <span class="pill">${esc(q.part)}</span>
+          <span class="qtitle">${esc(q.title)}</span>
+        </div>
+        <div class="qtext">${idx + 1}. ${q.q}</div>
+        ${q.hint ? `<div class="hint">💡 ${esc(q.hint)}</div>` : ""}
+        ${body}
+      </div>`;
+  }).join("");
+
+  BANK.filter(q => q.type === "scramble").forEach(initScramble);
+
+  const para = document.getElementById("in-q21");
+  if(para){
+    para.addEventListener("input", () => {
+      const w = countWords(para.value);
+      document.getElementById("wc-q21").textContent = `Words: ${w}`;
+    });
+  }
+}
+
+function initScramble(q){
+  const pool = document.querySelector(`.pool[data-id="${q.id}"]`);
+  const answer = document.querySelector(`.answer[data-id="${q.id}"]`);
+
+  function draw(){
+    const sel = scrambleState[q.id] || [];
+
+    pool.innerHTML = q.words.map(w => {
+      const usedCount = sel.filter(x => x === w).length;
+      const totalCount = q.words.filter(x => x === w).length;
+      const used = usedCount >= totalCount;
+      return `<span class="chip ${used ? "used" : ""}" data-word="${esc(w)}">${esc(w)}</span>`;
+    }).join("");
+
+    answer.innerHTML = sel.length
+      ? sel.map((w, i) => `<span class="chip ans-chip" data-i="${i}">${esc(w)}</span>`).join("")
+      : `<span class="placeholder">Click the words in the correct order...</span>`;
+
+    pool.querySelectorAll(".chip").forEach(ch => {
+      ch.onclick = () => {
+        if(ch.classList.contains("used")) return;
+        const w = ch.dataset.word;
+        scrambleState[q.id] = [...(scrambleState[q.id] || []), w];
+        draw();
+      };
+    });
+
+    answer.querySelectorAll(".ans-chip").forEach(ch => {
+      ch.onclick = () => {
+        const i = Number(ch.dataset.i);
+        const arr = [...(scrambleState[q.id] || [])];
+        arr.splice(i, 1);
+        scrambleState[q.id] = arr;
+        draw();
+      };
+    });
+  }
+  draw();
+}
+
+function validateCorrect(q, val){
+  const n = norm(val);
+  if(!n) return false;
+  if((q.forbidden || []).some(f => n.includes(norm(f)))) return false;
+  return (q.keywords || []).some(k => n.includes(norm(k)));
+}
+
+function grade(){
+  if(finished) return;
+  finished = true;
+  clearInterval(timerInterval);
+
+  let correct = 0;
+  let autoTotal = 0;
+  const details = [];
+
+  BANK.forEach(q => {
+    if(q.type === "paragraph") return;
+    autoTotal++;
+
+    let ok = false;
+
+    if(q.type === "fill"){
+      const val = document.getElementById(`in-${q.id}`).value;
+      ok = q.accepted.some(a => norm(a) === norm(val));
+    } else if(q.type === "mcq"){
+      const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+      ok = !!sel && Number(sel.value) === q.answer;
+    } else if(q.type === "scramble"){
+      const arr = scrambleState[q.id] || [];
+      ok = norm(arr.join(" ")) === norm(q.answer);
+    } else if(q.type === "correct"){
+      const val = document.getElementById(`in-${q.id}`).value;
+      ok = validateCorrect(q, val);
+    }
+
+    if(ok) correct++;
+    details.push({q, ok});
+  });
+
+  const score = autoTotal ? Math.round((correct / autoTotal) * 100) : 0;
+  const name = document.getElementById("studentName").value.trim() || "Student";
+  const paraText = document.getElementById("in-q21") ? document.getElementById("in-q21").value.trim() : "";
+  const paraWords = countWords(paraText);
+
+  const rows = details.map((d, i) => `
+    <div class="result-line">
+      <span>${i + 1}. ${esc(d.q.q)}</span>
+      <span style="font-weight:900;color:${d.ok ? "var(--green)" : "var(--red)"}">
+        ${d.ok ? "✓" : "✗"}
+      </span>
+    </div>`).join("");
+
+  document.getElementById("resultCard").innerHTML = `
+    <h2 style="color:var(--violet-dark);text-align:center;margin-bottom:8px;">Pre-Test Result</h2>
+    <p style="text-align:center;color:var(--muted);font-weight:700;margin-bottom:18px;">${esc(name)}</p>
+    <div class="result-score">${score}%</div>
+    <p style="text-align:center;font-weight:800;margin:8px 0 18px;">
+      ${correct} / ${autoTotal} auto-graded correct
+    </p>
+    <div class="note">
+      <strong>Part 5 — Paragraph:</strong> not included in the automatic score.
+      Teacher review required. Words written: <strong>${paraWords}</strong> (minimum 25).
+    </div>
+    <h3 style="margin:20px 0 8px;color:var(--violet-dark);font-size:14px;letter-spacing:1px;text-transform:uppercase;">Answer Review</h3>
+    ${rows}
+    <button class="btn full" onclick="location.reload()">🔄 Try Again</button>
+  `;
+
+  show("result");
+}
+
+document.getElementById("startBtn").addEventListener("click", () => {
+  const name = document.getElementById("studentName").value.trim();
+  const pass = document.getElementById("examPassword").value.trim();
+  const err = document.getElementById("loginError");
+
+  if(!name || pass !== PASSWORD){
+    err.classList.add("show");
+    return;
+  }
+  err.classList.remove("show");
+
+  renderExam();
+  show("exam");
+
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    const t = document.getElementById("timer");
+    t.textContent = formatTime(timeLeft);
+    t.classList.remove("warning","danger");
+    if(timeLeft <= 60) t.classList.add("danger");
+    else if(timeLeft <= 300) t.classList.add("warning");
+
+    if(timeLeft <= 0){
+      clearInterval(timerInterval);
+      grade();
+    }
+  }, 1000);
+});
+
+document.getElementById("submitBtn").addEventListener("click", grade);
+</script>
+</body>
+</html>
